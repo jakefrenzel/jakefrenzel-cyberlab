@@ -38,14 +38,40 @@ This repository documents the design and implementation of a personal cybersecur
 ---
 
 ## 🛠 Technologies Used
+
+**Networking & Remote Access**
 - pfSense — Firewall, routing, and network management
-- Proxmox VE — Virtualization and VM management
 - VLANs — Network segmentation and isolation
+- Tailscale — Secure remote access and private networking
+
+**Virtualization & Infrastructure as Code**
+- Proxmox VE — Virtualization and VM management
+- Terraform — Infrastructure as code for Proxmox VMs and the Kubernetes cluster
+- Talos Linux — Immutable, API-managed operating system for Kubernetes nodes
+
+**Kubernetes Platform**
+- Kubernetes — Container orchestration for the lab's cluster and services
+- Cilium — CNI with kube-proxy replacement, NetworkPolicy enforcement, and host firewall
+- Hubble — Network flow visibility for Cilium
+- Argo CD — GitOps continuous delivery from the infrastructure repository
+- Helm — Packaging and templating Kubernetes components
+- CloudNativePG — PostgreSQL operator for in-cluster databases
+- Local Path Provisioner — Persistent storage on each worker's data disk
+
+**Detection & Monitoring**
 - Suricata — Network intrusion detection and prevention (IDS/IPS)
 - Zeek — Network security monitoring and traffic analysis
 - ELK Stack — Log collection, analysis, and visualization
-- Tailscale — Secure remote access and private networking
-- Terraform — Infrastructure as code for Proxmox VMs
+- Falco — Runtime security monitoring of container and node syscalls
+- Prometheus & Alertmanager — Metrics collection and alerting
+- Grafana — Dashboards and visualization
+
+**Supply Chain Security & CI/CD**
+- GitHub Actions — Continuous integration and release pipelines
+- Docker — Minimal, distroless container images
+- Trivy — Container image vulnerability scanning
+- Cosign — Image signing and signed SBOM attestations
+- Kyverno — Admission policies that only allow signed images
 
 ---
 
